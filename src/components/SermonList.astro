@@ -1,0 +1,9 @@
+---
+import { u, langAttr, displayTitle, fmtDate, type Item } from '../lib/site';
+interface Props { items: Item[] }
+---
+<ul class="list">
+{Astro.props.items.map((s) => (
+  <li><a href={u(s.url)} lang={langAttr(s)}>{displayTitle(s)}</a><span class="meta"> · {fmtDate(s.date)}{s.speakers.length > 0 && ` · ${s.speakers.map((x) => x.name).join(', ')}`}</span></li>
+))}
+</ul>

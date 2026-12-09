@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import ItemView from '../components/ItemView.astro';
+import { allItems, u, displayTitle, media } from '../lib/site';
+import redirects from '../data/redirects.json';
+export async function getStaticPaths() {
+  const items = (await allItems()).filter((i) => !i.isFrontPage && !i.isPostsPage);
+  const paths: any[] = items.map((item) => ({ params: { path: item.url.slice(1, -1) }, props: { item } }));
+  for (const [from, to] of Object.entries(redirects as Record<string, string>)) paths.push({ params: { path: from.replace(/^\/|\/$/g, '') }, props: { to } });
+  return paths;
+}
+const { item, to } = Astro.props as any;
+---
+{to ? (
+<html lang="en"><head><meta charset="utf-8"><title>Page moved</title><meta name="robots" content="noindex"><link rel="canonical" href={new URL(to, Astro.site).href}><meta http-equiv="refresh" content={`0; url=${u(to)}`}></head>
+<body><p>This page has moved to <a href={u(to)}>a new address</a>.</p></body></html>
+) : (
+<Base title={displayTitle(item)} description={item.excerpt} image={item.cover ? media(item.cover.src) : null} path={item.url} type="article">
+  <ItemView item={item} />
+</Base>
+)}

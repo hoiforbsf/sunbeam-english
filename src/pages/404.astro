@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/site';
+---
+<Base title="Page not found" path="/404.html" noindex>
+  <div class="page-head"><h1>Page not found</h1></div>
+  <p>This page may have moved. You can search for an article, or go back to the home page.</p>
+  <form action={u('/search/')} method="get" class="search-box"><label for="q">Search articles:</label> <input id="q" name="q" type="search" style="font-size:1rem;min-height:48px;padding:0 .6rem"> <button type="submit" class="menu-btn">Search</button></form>
+  <p><a class="more" href={u('/')}>Back to the home page ›</a></p>
+</Base>

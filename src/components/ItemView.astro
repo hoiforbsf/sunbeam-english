@@ -1,0 +1,62 @@
+---
+import { u, media, fill, fmtDate, fmtBytes, langAttr, displayTitle, allItems, itemById, termIndex, type Item } from '../lib/site';
+import Cards from './Cards.astro';
+import SermonList from './SermonList.astro';
+import SermonFilters from './SermonFilters.astro';
+import cfg from '../../site.config.mjs';
+interface Props { item: Item }
+const { item } = Astro.props;
+const all = await allItems();
+const lang = langAttr(item);
+const kids = (await Promise.all(item.children.map(itemById))).filter((x): x is Item => !!x)
+  .sort((a, b) => a.menuOrder - b.menuOrder || a.title.localeCompare(b.title, 'en'));
+const parent = item.parent ? await itemById(item.parent) : null;
+const sameType = all.filter((x) => x.type === item.type);
+const idx = sameType.indexOf(item);
+const prev = item.type === 'post' ? sameType[idx + 1] : null; // older
+const next = item.type === 'post' ? sameType[idx - 1] : null; // newer
+const tpl = item.template ?? '';
+const bodyEmpty = !item.body.replace(/<[^>]+>/g, '').trim() && !/<(img|audio|div class="yt")/.test(item.body);
+const startsWithMedia = /^\s*(<p[^>]*>\s*)?(<a [^>]*>\s*)?<(img|figure|div class="yt")/.test(item.body);
+const sermons = tpl === 'template-sermons.php' ? all.filter((x) => x.type === 'sermons') : [];
+const galleries = tpl === 'template-gallery-masonry.php' ? all.filter((x) => x.type === 'gallery') : [];
+const cats = tpl === 'template-category.php' ? (await termIndex()).filter((x) => x.term.tax === 'category' && !x.term.parent && x.items.length) : [];
+const crumb = parent ?? (item.categories[0] ? { url: item.categories[0].url, title: item.categories[0].name } : null);
+const email = cfg.contactEmail;
+---
+<article class="article" data-pagefind-body>
+  <p class="crumbs meta" data-pagefind-ignore><a href={u('/')}>Home</a>{crumb && <> › <a href={u(crumb.url)}>{'title' in crumb ? displayTitle(crumb as Item) : crumb.title}</a></>}</p>
+  <h1 lang={lang}>{displayTitle(item)}</h1>
+  {item.type !== 'page' && (
+    <p class="meta" data-pagefind-ignore>{fmtDate(item.date)}
+      {item.speakers.length > 0 && <> · Speaker: {item.speakers.map((s, i) => <>{i > 0 && ', '}<a href={u(s.url)}>{s.name}</a></>)}</>}
+      {item.categories.length > 0 && <> · {item.categories.map((c, i) => <>{i > 0 && ', '}<a href={u(c.url)}>{c.name}</a></>)}</>}
+    </p>)}
+  {item.type === 'gallery' && item.cover && item.images.length === 0 && !startsWithMedia &&
+    <a href={media(item.cover.src)}><img class="cover-img" src={media(item.cover.src)} width={item.cover.width} height={item.cover.height} alt={displayTitle(item)}></a>}
+  {item.audio.map((a) => <figure class="audio"><figcaption data-pagefind-ignore>▶ Listen</figcaption><audio controls preload="none" src={fill(a)}></audio></figure>)}
+  {item.video.map((v) => <div class="yt" data-id={v}><button type="button" class="yt-btn"><span class="yt-play" aria-hidden="true"></span><span>Play YouTube video</span></button></div>)}
+  {item.pdf.map((p) => <p class="box"><span class="label">📄 Document</span><br><a href={media(p.href)}>Download PDF ({fmtBytes(p.bytes)})</a><span class="meta"> {p.name}</span></p>)}
+  {!bodyEmpty && <div class="prose" lang={lang} set:html={fill(item.body)} />}
+  {item.images.length > 0 && <ul class="gallery">{item.images.map((g) => <li><a href={media(g.src)}><img src={media(g.src)} width={g.width} height={g.height} alt="" loading="lazy"></a></li>)}</ul>}
+  {tpl === 'template-contact.php' && item.parent == null && (
+    <div class="contact-box" data-pagefind-ignore>
+      <p><strong>Contact Gospel Attract</strong></p>
+      {email ? <p>Email: <a href={`mailto:${email}`}>{email}</a></p> : <p>(The contact email will be added soon.)</p>}
+    </div>)}
+  {item.tags.length > 0 && <ul class="tags" data-pagefind-ignore>{item.tags.map((t) => <li><a href={u(t.url)}>#{t.name}</a></li>)}</ul>}
+</article>
+{kids.length > 0 && (
+  <section data-pagefind-ignore>
+    <h2 class="sec">{tpl === 'template-bookpage.php' ? 'Books' : 'On this page'}</h2>
+    {kids.some((k) => k.cover) ? <Cards items={kids} /> : <SermonList items={kids} />}
+  </section>)}
+{cats.length > 0 && <section data-pagefind-ignore><h2 class="sec">Categories</h2><ul class="chips">{cats.map((c) => <li><a href={u(c.term.url)}>{c.term.name}</a></li>)}</ul></section>}
+{galleries.length > 0 && (
+  <section data-pagefind-ignore><ul class="gallery">{galleries.map((g) => <li><a href={u(g.url)}>{g.cover && <img src={media(g.cover.src)} width={g.cover.width} height={g.cover.height} alt="" loading="lazy">}<span class="cap">{displayTitle(g)}</span></a></li>)}</ul></section>)}
+{sermons.length > 0 && <section data-pagefind-ignore><h2 class="sec">Video & Audio</h2><SermonFilters /><SermonList items={sermons} /></section>}
+{(prev || next) && (
+  <nav class="pn" aria-label="Previous and next article" data-pagefind-ignore>
+    {prev ? <a href={u(prev.url)}><small>‹ Previous</small><span lang={langAttr(prev)}>{displayTitle(prev)}</span></a> : <span></span>}
+    {next && <a class="next" href={u(next.url)}><small>Next ›</small><span lang={langAttr(next)}>{displayTitle(next)}</span></a>}
+  </nav>)}

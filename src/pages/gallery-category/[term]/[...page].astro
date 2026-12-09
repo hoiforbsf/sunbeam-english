@@ -1,0 +1,6 @@
+---
+import TaxPage from '../../../components/TaxPage.astro';
+import { taxPaths } from '../../../lib/taxPaths';
+export const getStaticPaths = () => taxPaths('gallery-category');
+---
+<TaxPage {...Astro.props} />

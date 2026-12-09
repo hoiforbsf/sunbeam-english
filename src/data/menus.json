@@ -1,0 +1,137 @@
+{
+ "top-menu": [
+  {
+   "title": "The gospel of Christ is the power of God unto salvaion to every one that believes.",
+   "url": "/the-gospel/",
+   "children": []
+  },
+  {
+   "title": "Chinese Website",
+   "url": "http://www.sunbeamspirit.com/",
+   "children": []
+  }
+ ],
+ "primary-menu": [
+  {
+   "title": "Home",
+   "url": "/",
+   "children": []
+  },
+  {
+   "title": "Blog",
+   "url": "/blog/",
+   "children": [
+    {
+     "title": "Believer's Poems",
+     "url": "/category/believers-poem/",
+     "children": []
+    },
+    {
+     "title": "Collection of Stories",
+     "url": "/category/collection-of-stories/",
+     "children": []
+    },
+    {
+     "title": "Golden Tract",
+     "url": "/category/giving-out-tracts-bringing-gold-to-heavenly-home/",
+     "children": []
+    },
+    {
+     "title": "Voice of Believer",
+     "url": "/category/voice-of-believer/",
+     "children": []
+    }
+   ]
+  },
+  {
+   "title": " Witness & Testimony",
+   "url": "/believers-witness/",
+   "children": []
+  },
+  {
+   "title": "DOWNLOAD eBOOK",
+   "url": "/helpful-ibooks-links/",
+   "children": []
+  },
+  {
+   "title": "Video & Audio",
+   "url": "/gospel-video/",
+   "children": [
+    {
+     "title": "Audio",
+     "url": "/sermons-category/audio/",
+     "children": [
+      {
+       "title": "Gospel Message",
+       "url": "/sermons-category/share-about-the-salvation-power-of-the-gospel/",
+       "children": []
+      },
+      {
+       "title": "Gospel Song",
+       "url": "/sermons-category/sing-about-jesus/",
+       "children": []
+      }
+     ]
+    },
+    {
+     "title": "Video",
+     "url": "/sermons-category/video/",
+     "children": [
+      {
+       "title": "Gospel Video",
+       "url": "/sermons-category/gospel-is-the-power-unto-salvation/",
+       "children": []
+      },
+      {
+       "title": "Gospel Witness",
+       "url": "/sermons-category/believers-witness-their-salvation-and-new-life/",
+       "children": []
+      },
+      {
+       "title": "Gospel Tract",
+       "url": "/sermons-category/receive-the-gospel-message-into-hands-homes-and-hearts/",
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Wallpapers",
+   "url": "/wallpapers/",
+   "children": []
+  },
+  {
+   "title": "Contact Us",
+   "url": "/contact-us/",
+   "children": []
+  }
+ ],
+ "footer-menu": [
+  {
+   "title": "All eTract",
+   "url": "/all-etract/",
+   "children": []
+  },
+  {
+   "title": "Gospel At Tract",
+   "url": "/about/",
+   "children": []
+  },
+  {
+   "title": "News and Articles",
+   "url": "/the-story-of-john-a-short/",
+   "children": []
+  },
+  {
+   "title": "Statement of Faith",
+   "url": "/statement-of-faith/",
+   "children": []
+  },
+  {
+   "title": "The Gospel",
+   "url": "/the-gospel/",
+   "children": []
+  }
+ ]
+}

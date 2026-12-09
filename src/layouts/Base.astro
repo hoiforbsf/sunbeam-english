@@ -1,0 +1,86 @@
+---
+import { cfg, siteData, menus, u } from '../lib/site';
+interface Props { title?: string; description?: string; image?: string | null; path: string; noindex?: boolean; type?: string; hero?: boolean }
+const { title, description, image, path, noindex = false, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} | ${siteData.name}` : siteData.name;
+const canonical = new URL(path, cfg.siteUrl).href;
+const desc = (description || siteData.tagline).slice(0, 160);
+const ogImage = image ? new URL(image, cfg.siteUrl).href : null;
+const main = menus['primary-menu'] ?? [];
+const footerMenu = menus['footer-menu'] ?? [];
+const isCurrent = (url: string | null) => !!url && (url === '/' ? path === '/' : path.startsWith(url));
+const email = cfg.contactEmail;
+---
+<!doctype html>
+<html lang={cfg.lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{fullTitle}</title>
+<meta name="description" content={desc}>
+<link rel="canonical" href={canonical}>
+{noindex && <meta name="robots" content="noindex">}
+<meta property="og:site_name" content={siteData.name}>
+<meta property="og:title" content={title || siteData.name}>
+<meta property="og:description" content={desc}>
+<meta property="og:type" content={type}>
+<meta property="og:url" content={canonical}>
+<meta property="og:locale" content={cfg.ogLocale}>
+{ogImage && <meta property="og:image" content={ogImage}>}
+<link rel="alternate" type="application/rss+xml" title={siteData.name} href={u('/rss.xml')}>
+<link rel="icon" href={u('/favicon.svg')} type="image/svg+xml">
+<link rel="stylesheet" href={u('/site.css')}>
+<slot name="head" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href={u('/')}><span class="sun" aria-hidden="true"></span>{siteData.name}</a>
+    <nav class="nav-wide" aria-label="Main menu"><ul>
+      {main.map((m) => m.url && <li><a href={u(m.url)} aria-current={isCurrent(m.url) ? 'page' : undefined}>{m.title}</a></li>)}
+      <li><a href={u('/search/')} aria-current={path === '/search/' ? 'page' : undefined}>Search</a></li>
+    </ul></nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">☰ Menu</button>
+  </div>
+  <nav class="nav" id="nav" hidden aria-label="Main menu"><ul>
+    {main.map((m) => m.url && (<>
+      <li><a href={u(m.url)} aria-current={isCurrent(m.url) ? 'page' : undefined}>{m.title}</a></li>
+      {m.children.filter((c) => c.url && c.url !== m.url).map((c) => <li class="sub"><a href={u(c.url!)}>{c.title}</a></li>)}
+    </>))}
+    <li><a href={u('/search/')}>Search</a></li>
+  </ul></nav>
+</header>
+<slot name="hero" />
+<main id="main" class:list={['wrap', Astro.props.hero ? 'inner' : '']}>
+  <div class="textsize" role="group" aria-label="Text size"><span>Text size</span><button type="button" aria-label="Normal">A</button><button type="button" aria-label="Larger">A</button><button type="button" aria-label="Largest">A</button></div>
+  <slot />
+</main>
+<slot name="after" />
+<footer class="footer">
+  <div class="wrap cols">
+    <div>
+      <p><strong>{siteData.name}</strong></p>
+      <p>{siteData.tagline}</p>
+      {siteData.footerAbout && <div class="about"><p><strong>{siteData.footerAbout.title}</strong></p><Fragment set:html={siteData.footerAbout.html} /></div>}
+      <p>Write to us to share a testimony or ask a question: {email ? <a href={`mailto:${email}`}>{email}</a> : <a href={u('/contact-us/')}>Contact us</a>}</p>
+      {footerMenu.length > 0 && <ul>{footerMenu.map((m) => m.url && <li><a href={u(m.url)}>{m.title}</a></li>)}</ul>}
+      <p>© {siteData.name}</p>
+    </div>
+    <div>
+      <img class="qr" src={u('/media/theme/qr-code.png')} alt="Gospel Attract QR code" width="120" height="120" loading="lazy">
+      <p>Scan with your phone to open this website</p>
+    </div>
+  </div>
+</footer>
+<script is:inline>
+(function(){var h=document.documentElement,b=document.querySelectorAll('.textsize button');
+function set(n){h.classList.remove('t2','t3');if(n>1)h.classList.add('t'+n);b.forEach(function(x,i){x.setAttribute('aria-pressed',String(i+1===n))});try{localStorage.setItem('ts',n)}catch(e){}}
+var s=1;try{s=+localStorage.getItem('ts')||1}catch(e){}set(s);b.forEach(function(x,i){x.addEventListener('click',function(){set(i+1)})});
+var m=document.querySelector('.menu-btn'),n=document.getElementById('nav');if(m)m.addEventListener('click',function(){var o=m.getAttribute('aria-expanded')==='true';m.setAttribute('aria-expanded',String(!o));n.hidden=o;});
+document.querySelectorAll('.yt-btn').forEach(function(btn){btn.addEventListener('click',function(){var d=btn.parentNode,f=document.createElement('iframe');
+f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(d.getAttribute('data-id'))+'?autoplay=1';f.title='YouTube video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;d.replaceChild(f,btn);f.focus();});});
+})();
+</script>
+</body>
+</html>

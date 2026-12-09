@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cards from '../../components/Cards.astro';
+import Pager from '../../components/Pager.astro';
+import { byType, paginate } from '../../lib/site';
+export async function getStaticPaths() {
+  const pages = paginate(await byType('post'));
+  return pages.map((list, i) => ({ params: { page: i ? `page/${i + 1}` : undefined }, props: { list, current: i + 1, total: pages.length } }));
+}
+const { list, current, total } = Astro.props;
+---
+<Base title={`Blog${current > 1 ? ` (page ${current})` : ''}`} path={current === 1 ? '/blog/' : `/blog/page/${current}/`}>
+  <div class="page-head"><h1>Blog</h1><p class="desc">All articles, newest first.</p></div>
+  <Cards items={list} />
+  <Pager base="/blog/" current={current} total={total} />
+</Base>

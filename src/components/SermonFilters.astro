@@ -1,0 +1,14 @@
+---
+import { u, termIndex } from '../lib/site';
+const idx = await termIndex();
+const groups = [['speaker', 'sermons-speakers'], ['category', 'sermons-category'], ['tag', 'sermons-tag']] as const;
+---
+<div class="filters">
+{groups.map(([label, key]) => {
+  const list = idx.filter((x) => x.term.tax === key && x.items.length > 0);
+  return list.length > 0 && (
+  <section><h2>Browse by {label}</h2><ul class="chips small">
+    {list.map((x) => <li><a href={u(x.term.url)}>{x.term.name} ({x.items.length})</a></li>)}
+  </ul></section>);
+})}
+</div>

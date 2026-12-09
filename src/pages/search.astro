@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/site';
+---
+<Base title="Search" path="/search/">
+  <link slot="head" rel="stylesheet" href={u('/pagefind/pagefind-ui.css')}>
+  <div class="page-head"><h1>Search</h1><p class="desc">Type a word, for example “love” or “prayer”.</p></div>
+  <div id="search" class="search-box"><noscript>Search needs JavaScript to be turned on.</noscript></div>
+  <script is:inline src={u('/pagefind/pagefind-ui.js')}></script>
+  <script is:inline>
+  window.addEventListener('DOMContentLoaded',function(){if(!window.PagefindUI)return;new PagefindUI({element:'#search',showSubResults:true,showImages:false,
+    translations:{placeholder:'Search articles',clear_search:'Clear',load_more:'Show more results',search_label:'Search this website',zero_results:'No results for “[SEARCH_TERM]”',many_results:'[COUNT] results for “[SEARCH_TERM]”',one_result:'1 result for “[SEARCH_TERM]”',searching:'Searching for “[SEARCH_TERM]”…'}});
+    var q=new URLSearchParams(location.search).get('q');if(q){var i=document.querySelector('#search input');if(i){i.value=q;i.dispatchEvent(new Event('input'));}}});
+  </script>
+</Base>

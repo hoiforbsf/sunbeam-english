@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import SermonList from '../../components/SermonList.astro';
+import SermonFilters from '../../components/SermonFilters.astro';
+import Pager from '../../components/Pager.astro';
+import { byType, paginate } from '../../lib/site';
+export async function getStaticPaths() {
+  const pages = paginate(await byType('sermons'), 20);
+  return pages.map((list, i) => ({ params: { page: i ? `page/${i + 1}` : undefined }, props: { list, current: i + 1, total: pages.length } }));
+}
+const { list, current, total } = Astro.props;
+---
+<Base title={`Video & Audio${current > 1 ? ` (page ${current})` : ''}`} path={current === 1 ? '/sermons/' : `/sermons/page/${current}/`}>
+  <div class="page-head"><h1>Video & Audio</h1></div>
+  {current === 1 && <SermonFilters />}
+  <SermonList items={list} />
+  <Pager base="/sermons/" current={current} total={total} />
+</Base>

@@ -1,0 +1,15 @@
+---
+import { u, media, fmtDate, langAttr, displayTitle, type Item } from '../lib/site';
+interface Props { items: Item[]; showImg?: boolean }
+const { items, showImg = true } = Astro.props;
+---
+<ul class="grid">
+{items.map((p) => (
+  <li class="item"><a href={u(p.url)}>
+    {showImg && p.cover && <img src={media(p.cover.src)} width={p.cover.width} height={p.cover.height} alt="" loading="lazy">}
+    <span class="t" lang={langAttr(p)}>{displayTitle(p)}</span></a>
+    <p class="meta">{fmtDate(p.date)}{p.categories[0] && ` · ${p.categories[0].name}`}{p.speakers.length > 0 && ` · ${p.speakers.map((s) => s.name).join(', ')}`}</p>
+    {p.excerpt && <p class="ex" lang={langAttr(p)}>{p.excerpt}</p>}
+  </li>
+))}
+</ul>

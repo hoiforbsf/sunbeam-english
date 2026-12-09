@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Cards from './Cards.astro';
+import Pager from './Pager.astro';
+import { type Term, type Item } from '../lib/site';
+interface Props { term: Term; items: Item[]; current: number; total: number }
+const { term, items, current, total } = Astro.props;
+const LABEL: Record<string, string> = { category: 'Category', post_tag: 'Tag', 'sermons-tag': 'Media tag', 'sermons-speakers': 'Speaker', 'gallery-category': 'Gallery category', 'sermons-category': 'Media category' };
+const path = current === 1 ? term.url : `${term.url}page/${current}/`;
+---
+<Base title={`${term.name}${current > 1 ? ` (page ${current})` : ''}`} description={term.description || undefined} path={path}>
+  <div class="page-head"><p class="meta">{LABEL[term.tax] ?? ''}</p><h1>{term.name}</h1>{term.description && current === 1 && <p class="desc">{term.description}</p>}</div>
+  {items.length ? <Cards items={items} /> : <p>No articles yet.</p>}
+  <Pager base={term.url} current={current} total={total} />
+</Base>

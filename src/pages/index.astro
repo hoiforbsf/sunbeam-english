@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Cards from '../components/Cards.astro';
+import SermonList from '../components/SermonList.astro';
+import { byType, termIndex, u, siteData, cfg } from '../lib/site';
+const posts = (await byType('post')).slice(0, 6);
+const sermons = (await byType('sermons')).slice(0, 5);
+const cats = (await termIndex()).filter((x) => x.term.tax === 'category' && !x.term.parent && x.items.length > 0 && x.term.slug !== 'uncategorized')
+  .sort((a, b) => b.items.length - a.items.length);
+const hero = cfg.heroImage;
+---
+<Base path="/" hero image={hero}>
+  <script is:inline slot="head" define:vars={{ mapUrl: u('/old-links.json'), base: u('/') }}>
+  // Old WordPress links like /?p=123, /?page_id=419, /?sermons=x: look them up and go to the new page.
+  (function(){var q=location.search;if(!q||q.length<3)return;var p=new URLSearchParams(q),keys=[];
+  p.forEach(function(v,k){keys.push(k+'='+v)});if(!keys.length)return;
+  fetch(mapUrl).then(function(r){return r.json()}).then(function(m){
+    for(var i=0;i<keys.length;i++){var t=m[keys[i]]||m[keys[i].normalize('NFC')];if(t&&t.charAt(0)==='/'&&t.charAt(1)!=='/'){location.replace(base+t.slice(1)+location.hash);return;}}
+  }).catch(function(){});})();
+  </script>
+  <section class="hero" slot="hero" style={`background-image:url('${u(hero)}')`}><div class="wrap"><h1>{siteData.name}</h1><p>{siteData.tagline}</p></div></section>
+  <h2 class="sec">Latest articles</h2>
+  <Cards items={posts} />
+  <a class="more" href={u('/blog/')}>See all articles ›</a>
+  <h2 class="sec">Categories</h2>
+  <ul class="chips">{cats.map((c) => <li><a href={u(c.term.url)}>{c.term.name}</a></li>)}</ul>
+  <section class="band" slot="after"><div class="wrap inner"><h2 class="sec">Video & Audio</h2><SermonList items={sermons} /><a class="more" href={u('/sermons/')}>See all video & audio ›</a></div></section>
+</Base>
