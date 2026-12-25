@@ -11,7 +11,7 @@ export default {
   // Footer "about" text = this WordPress text widget.
   footerWidget: 'text-4',
   // Big photo at the top of the home page (a file in public/media/img).
-  heroImage: '/media/img/2016/10/SUNSET-P-DING3.webp',
+  heroImage: '/media/img/2026/12/mountain-lake.webp',
   // Audio files live on Cloudflare R2 (Phase 6), under "eng/" so they never clash with the Chinese site. The path after this base is "audio/<year>/<month>/<file>.mp3".
   // `npm run dev` serves them from ..\work\media\eng instead (see astro.config.mjs).
   audioBase: process.env.AUDIO_BASE ?? 'https://media.sunbeamspirit.com/eng',
