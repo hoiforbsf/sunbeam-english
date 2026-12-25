@@ -28,7 +28,7 @@ const email = cfg.contactEmail;
 <meta property="og:locale" content={cfg.ogLocale}>
 {ogImage && <meta property="og:image" content={ogImage}>}
 <link rel="alternate" type="application/rss+xml" title={siteData.name} href={u('/rss.xml')}>
-<link rel="icon" href={u('/favicon.svg')} type="image/svg+xml">
+<link rel="icon" href={u('/favicon.png')} type="image/png">
 <link rel="stylesheet" href={u('/site.css')}>
 <slot name="head" />
 </head>
@@ -36,7 +36,7 @@ const email = cfg.contactEmail;
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href={u('/')}><span class="sun" aria-hidden="true"></span>{siteData.name}</a>
+    <a class="brand" href={u('/')}><img class="logo" src={u('/media/theme/logo.png')} alt="" width="40" height="40">{siteData.name}</a>
     <nav class="nav-wide" aria-label="Main menu"><ul>
       {main.map((m) => m.url && <li><a href={u(m.url)} aria-current={isCurrent(m.url) ? 'page' : undefined}>{m.title}</a></li>)}
       <li><a href={u('/search/')} aria-current={path === '/search/' ? 'page' : undefined}>Search</a></li>

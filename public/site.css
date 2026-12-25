@@ -51,7 +51,7 @@ figure{margin:0}
 .top{background:#fff;border-bottom:4px solid var(--gold)}
 .top .wrap{max-width:70rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.7rem;padding-bottom:.7rem}
 .brand{font-size:1.3rem;font-weight:700;text-decoration:none;color:var(--accent);display:flex;align-items:center;gap:.5rem}
-.brand .sun{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#F3C95A 40%,#D9A93B 41%,#D9A93B 55%,transparent 56%)}
+.brand .logo{width:40px;height:40px;flex:none}
 .menu-btn{border:0;background:var(--accent);color:#fff}
 .nav{background:var(--accent)}.nav a{color:#fff;border-top:1px solid rgba(255,255,255,.2)}.nav a[aria-current]{background:#123F55;font-weight:700}
 .nav-wide{display:none}
