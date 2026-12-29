@@ -1,8 +1,8 @@
 {
   "note": "Counts from the Phase 1 export (work/export/eng). Change only when items are added or removed on purpose (the new-post / add-sermon / add-photos scripts do this for you).",
-  "items": 377,
+  "items": 378,
   "byType": {
-    "post": 216,
+    "post": 217,
     "page": 77,
     "sermons": 75,
     "gallery": 9
